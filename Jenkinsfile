@@ -1,5 +1,16 @@
 pipeline {
   agent any
+  options {
+    buildDiscarder(
+      logRotator(
+        artifactDaysToKeepStr: '3',
+        artifactNumToKeepStr: '3',
+        daysToKeepStr: '3',
+        numToKeepStr: '3'
+      )
+    )
+    disableConcurrentBuilds()
+  }
   tools {
     jdk "Java 25"
     maven "Maven 3"
@@ -8,13 +19,13 @@ pipeline {
     stage("Build") {
       steps {
         withMaven {
-          sh "./mvnw -DskipTests clean package"
+          sh "./mvnw -Dmaven.test.skip clean package"
         }
       }
     }
     stage("Test") {
       steps {
-        sh "podman run -d -p 4444:4444 --name selenium imac:8082/docker-proxy/selenium/standalone-firefox:latest"
+        sh "podman run -d -p 4444:4444 --name selenium imac:8082/docker-group/selenium/standalone-firefox:latest"
         withMaven {
           sh "./mvnw test"
         }
