@@ -15,12 +15,16 @@ import lombok.extern.java.Log;
 @Log
 public class App {
 
+    private App() {
+    }
+
     private static final String REMOTE_DRIVER_URL = "http://localhost:4444";
 
     @NonNull
-    private static final FirefoxOptions OPTIONS = new FirefoxOptions().addArguments("-headless");
+    private static final FirefoxOptions OPTIONS = new FirefoxOptions()
+        .addArguments("-headless");
 
-    public static void main() {
+    public static void main(final String[] args) {
         remote();
     }
 
@@ -51,8 +55,12 @@ public class App {
             }
         };
         if (snapGeckoDriver.exists()) {
-            service = new GeckoDriverService.Builder().usingDriverExecutable(snapGeckoDriver).build();
+            service = new GeckoDriverService.Builder()
+                .usingDriverExecutable(snapGeckoDriver)
+                .build();
         }
-        return service != null ? new FirefoxDriver(service, OPTIONS) : new FirefoxDriver(OPTIONS);
+        return service != null
+            ? new FirefoxDriver(service, OPTIONS)
+            : new FirefoxDriver(OPTIONS);
     }
 }
